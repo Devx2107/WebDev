@@ -1,0 +1,8 @@
+$kind: http-request
+name: http://localhost:4444/person/settings/all
+description: ""
+url: http://localhost:4444/person/settings/all?name=dev
+method: GET
+queryParams:
+  name: dev
+order: 1000

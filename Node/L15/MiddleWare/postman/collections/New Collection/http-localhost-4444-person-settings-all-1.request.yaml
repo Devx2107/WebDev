@@ -1,0 +1,11 @@
+$kind: http-request
+name: http://localhost:4444/person/settings/all
+description: ""
+url: http://localhost:4444/person/settings/all?name=dev
+method: POST
+queryParams:
+  name: dev
+body:
+  type: json
+  content: ""
+order: 2000

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+        <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    
+    <h1>Welcome to Spotify clone !</h1>
+    <p>This is a simple Spotify clone built with Node.js and Express.</p>
+<!-- Method for add song  -->
+    <form id="addSongForm" method="POST" action="/song/add-song">
+    <label for="songTitle">Song Title:</label>
+    <input type="text" id="songTitle" name="title" required>
+    <input type="file" id="audioFile" name="audio" accept="audio/*" required>
+    <button type="submit">Submit</button>
+    </form>
+    <!-- mthod to display songs -->
+     <div id="songsList">
+        <h2>Songs</h2>
+        <ul id="songsUl">
+            <!-- song using dom here  -->
+        </ul>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+
