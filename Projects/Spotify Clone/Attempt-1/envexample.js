@@ -1,0 +1,7 @@
+CLOUDINARY_API = "-----";
+CLOUDINARY_SECRET = "---";
+
+module.exports = {
+  CLOUDINARY_API,
+  CLOUDINARY_SECRET,
+};

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Login Page</h1>
+    {{message}}
+    <form action="/login" method="POST">
+        <input name="email" type="text" placeholder="Enter Email">
+        <input name="password" type="password" placeholder="Enter password">
+        <button>Login</button>
+    </form>
+    <div>
+        First Time User?
+        <a href="/signup">Signup Now</a>
+    </div>
+</body>
+
+</html>
