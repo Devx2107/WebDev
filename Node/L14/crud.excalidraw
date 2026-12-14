@@ -23,11 +23,11 @@
       "index": "a0",
       "roundness": null,
       "seed": 1086829256,
-      "version": 55,
-      "versionNonce": 2100065224,
+      "version": 123,
+      "versionNonce": 1686812337,
       "isDeleted": false,
-      "boundElements": null,
-      "updated": 1794718323820,
+      "boundElements": [],
+      "updated": 1797254659327,
       "link": null,
       "locked": false,
       "status": "pending",
@@ -61,7 +61,7 @@
       "version": 104,
       "versionNonce": 1353346760,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1794719433899,
       "link": null,
       "locked": false,
@@ -96,7 +96,7 @@
       "version": 7,
       "versionNonce": 1098038456,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1794719450535,
       "link": null,
       "locked": false,
@@ -128,10 +128,7 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        19,
-        -15
-      ]
+      "lastCommittedPoint": null
     },
     {
       "id": "NVKYLRVvw_3aSNjUh3J3M",
@@ -156,7 +153,7 @@
       "version": 8,
       "versionNonce": 710331848,
       "isDeleted": false,
-      "boundElements": null,
+      "boundElements": [],
       "updated": 1794719450816,
       "link": null,
       "locked": false,
@@ -192,10 +189,7 @@
       ],
       "pressures": [],
       "simulatePressure": true,
-      "lastCommittedPoint": [
-        24,
-        -16
-      ]
+      "lastCommittedPoint": null
     }
   ],
   "appState": {

@@ -1,0 +1,5 @@
+select { display: block; width: 100%; margin-top: 8px; padding: 12px; background: #111711; border: 1px solid #384437; border-radius: 7px; color: #edf3e8; }
+.playlist-links { max-height: 160px; overflow: auto; }
+.playlist-links .nav-link { overflow: hidden; text-overflow: ellipsis; }
+.playlists-label { margin-top: 30px; }
+.playlist-form form { align-items: end; }

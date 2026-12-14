@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soundspace | Your music</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/playlists.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-icon">♫</span> soundspace<span class="brand-dot">.</span></a>
+      <p class="side-label">YOUR SPACE</p>
+      <a class="nav-link active" href="#home"><span>⌂</span> Home</a>
+      <a class="nav-link" href="#library"><span>♫</span> Your library</a>
+      <a class="nav-link" href="#add-song"><span>＋</span> Add a song</a>
+      <p class="side-label playlists-label">YOUR PLAYLISTS</p>
+      <div class="playlist-links">{{#each playlists}}<a class="nav-link" href="/playlists/{{_id}}"><span>♫</span> {{name}}</a>{{/each}}</div>
+      <div class="sidebar-card"><span class="mini-icon">✦</span><strong>Make it yours.</strong><p>Your favourite sounds, all in one place.</p><a href="#add-song">Add your first track ↗</a></div>
+      <p class="side-footer">A music project made for learning.</p>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar"><span class="eyebrow">YOUR PERSONAL MUSIC SPACE</span><a class="top-button" href="#add-song">＋ Add music</a></header>
+      <section class="hero">
+        <div class="hero-copy"><p class="hero-label">✦ &nbsp; YOUR SOUND, YOUR RULES</p><h1>Life sounds<br><em>better</em> with music.</h1><p>All the tracks you love, in one place. Press play and stay a while.</p><a class="primary-button" href="#library">Explore your library <span>↗</span></a></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="vinyl"><div class="vinyl-center">♫</div></div><span class="spark spark-one">✦</span><span class="spark spark-two">✳</span></div>
+      </section>
+      <section class="library" id="library">
+        <div class="section-heading"><div><p class="eyebrow green">THE GOOD STUFF</p><h2>{{#if playlist}}{{playlist.name}}{{else}}Your library{{/if}} <span>✳</span></h2><p>Pick a track and let it take you somewhere. {{#if playlist}}<a href="/">View all songs →</a>{{/if}}</p></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search your music" aria-label="Search songs"></label></div>
+        <div class="table-heading"><span>#</span><span>TITLE</span><span>ARTIST</span><span>PLAY</span></div>
+        <div id="song-list">
+          {{#each songs}}
+          <div class="song-row" data-title="{{title}}" data-artist="{{artist}}">
+            <span class="song-number">♫</span><div class="song-title"><span class="song-cover">♫</span><strong>{{title}}</strong></div><span class="artist">{{artist}}</span><button class="play-button" type="button" data-url="{{url}}" data-title="{{title}}" data-artist="{{artist}}" aria-label="Play {{title}}">▶</button>
+          </div>
+          {{/each}}
+        </div>
+        {{#unless hasSongs}}<div class="empty-state"><span>♫</span><h3>Your library is waiting</h3><p>Add an audio file below to play your first song.</p><a href="#add-song">Add a song →</a></div>{{/unless}}
+        <p id="no-results" class="no-results" hidden>No songs match your search.</p>
+      </section>
+      <section class="upload-section" id="add-song"><div><p class="eyebrow green">GROW YOUR COLLECTION</p><h2>Add a little more music.</h2><p>Choose an audio file from your computer and give it a name.</p></div><form action="/songs" method="POST" enctype="multipart/form-data"><label>SONG TITLE<input name="title" placeholder="e.g. Midnight drive" maxlength="100" required></label><label>ARTIST<input name="artist" placeholder="e.g. Your favourite artist" maxlength="100" required></label><label class="file-label">PLAYLIST (OPTIONAL)<select name="playlist"><option value="">Just my library</option>{{#each playlists}}<option value="{{_id}}">{{name}}</option>{{/each}}</select></label><label class="file-label">AUDIO FILE<input name="audio" type="file" accept="audio/*" required></label><button class="primary-button" type="submit">Add to library <span>↗</span></button></form></section>
+      <section class="upload-section playlist-form"><div><p class="eyebrow green">MAKE A COLLECTION</p><h2>Create a playlist.</h2><p>Give your playlist a name, then add songs to it above.</p></div><form action="/playlists" method="POST"><label>PLAYLIST NAME<input name="name" placeholder="e.g. Late night songs" required></label><button class="primary-button" type="submit">Create playlist <span>↗</span></button></form></section>
+      <footer class="page-footer">Made for music and learning <span>✳</span></footer>
+    </main>
+  </div>
+  <div class="player"><div class="now-playing"><span class="player-cover">♫</span><div><strong id="current-title">Nothing playing yet</strong><small id="current-artist">Choose a track from your library</small></div></div><audio id="audio-player" controls aria-label="Audio player"></audio><span class="player-note">YOUR SOUNDTRACK ✳</span></div>
+</body>
+</html>
