@@ -24,20 +24,8 @@ app.use(session({
   secret: process.env.SESSION_SECRET_KEY,
   resave: false,
   saveUninitialized: true,
-  cookie: { secure: true }
-}))
-//secure cookies in production, but allowing for testing in development
-var sess = {
-  secret: process.env.SESSION_SECRET_KEY,
-  cookie: {}
-}
-
-if (app.get('env') === 'production') {
-  app.set('trust proxy', 1) // trust first proxy
-  sess.cookie.secure = true // serve secure cookies
-}
-
-app.use(session(sess));
+  cookie: { secure: app.get('env') === 'production' }
+}));
 app.use(passport.initialize()); // for handle incming req afaik 
 app.use(passport.session()); // for persistent login sessions
 
@@ -114,7 +102,7 @@ app.get('/login', (req, res) => {
 const upload = multer({ dest: 'uploads/' });
 
 app.get('/', async (req, res) => {
-  if ( sess ) res.redirect ( '/login' );
+  if (!req.isAuthenticated()) return res.redirect('/login');
   try {
     const songs = await Song.find({}).lean();
     const playlists = await Playlist.find({}).lean();
@@ -125,7 +113,7 @@ app.get('/', async (req, res) => {
 });
 
 app.post('/playlists', async (req, res) => {
-  if ( sess ) res.redirect ( '/login' )
+  if (!req.isAuthenticated()) return res.redirect('/login');
   try {
     const name = req.body.name.trim();
     if (!name) return res.status(400).send('Please enter a playlist name.');
@@ -137,7 +125,7 @@ app.post('/playlists', async (req, res) => {
 });
 
 app.get('/playlists/:id', async (req, res) => {
-  if ( sess ) res.redirect ( '/login' )
+  if (!req.isAuthenticated()) return res.redirect('/login');
   try {
     const playlist = await Playlist.findById(req.params.id).lean();
     if (!playlist) return res.status(404).send('Playlist not found.');
@@ -150,7 +138,7 @@ app.get('/playlists/:id', async (req, res) => {
 });
 
 app.post('/songs', upload.single('audio'), async (req, res) => {
-  if ( sess ) res.redirect ( '/login' )
+  if (!req.isAuthenticated()) return res.redirect('/login');
   try {
     const { title, artist, playlist } = req.body;
     if (!title || !artist || !req.file) {
