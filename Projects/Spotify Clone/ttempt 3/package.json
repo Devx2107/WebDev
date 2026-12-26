@@ -1,0 +1,7 @@
+{
+  "name": "spotify-learning-reference",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node app.js" },
+  "dependencies": { "express": "^4.21.2", "hbs": "^4.2.0", "mongoose": "^8.0.0", "multer": "^2.0.2" }
+}
