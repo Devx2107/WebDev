@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "express": "^5.3.0",
+    "hbs": "^4.4.0"
+  }
+}
