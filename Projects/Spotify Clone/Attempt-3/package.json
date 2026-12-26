@@ -1,0 +1,22 @@
+{
+  "name": "attempt-3",
+  "version": "1.0.0",
+  "description": "This project uses Express, Handlebars and MongoDB with Mongoose. Song details and playlists are saved in MongoDB; uploaded audio files are saved in the local `uploads` folder. It is a local learning project, not a public file-upload service.",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "hbs": "^4.4.0",
+    "mongoose": "^9.13.6",
+    "multer": "^2.5.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0"
+  }
+}
