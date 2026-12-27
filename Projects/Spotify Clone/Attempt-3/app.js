@@ -7,10 +7,16 @@ const Playlist = require('./models/playlist');
 const passport = require('passport');
 const session = require('express-session');
 const User = require('./models/User.model');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = 48117;
 const mongoURL = 'mongodb://127.0.0.1:27017/spotify_learning';
+const passwordKeyLength = 64;
+
+function hashPassword(password, salt) {
+  return crypto.scryptSync(password, salt, passwordKeyLength).toString('hex');
+}
 
 app.set('view engine', 'hbs');
 app.use(express.urlencoded({ extended: true }));
@@ -84,17 +90,99 @@ app.get('/auth/google/callback',
     res.redirect('/');
   });
 
-
- 
-
-
-
-
-
-
 app.get('/login', (req, res) => {
   res.render('login');
 }); 
+
+app.post('/auth/local/register', async (req, res) => {
+  const username = typeof req.body?.username === 'string' ? req.body.username.trim() : '';
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+  if (!/^[a-zA-Z0-9._-]{3,30}$/.test(username) || password.length < 8 || password.length > 128) {
+    return res.status(400).render('login', {
+      error: 'Use a 3-30 character username and a password of 8-128 characters.',
+      username
+    });
+  }
+
+  try {
+    const localUsername = username.toLowerCase();
+    const existingUser = await User.findOne({ localUsername });
+    if (existingUser) {
+      return res.status(409).render('login', {
+        error: 'That username is already taken.',
+        username
+      });
+    }
+
+    const passwordSalt = crypto.randomBytes(16).toString('hex');
+    const user = await User.create({
+      username,
+      localUsername,
+      passwordSalt,
+      passwordHash: hashPassword(password, passwordSalt)
+    });
+
+    req.login(user, (error) => {
+      if (error) {
+        console.error('Could not start the new user session:', error);
+        return res.status(500).send('Could not start your session. Please log in.');
+      }
+      return res.redirect('/');
+    });
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).render('login', {
+        error: 'That username is already taken.',
+        username
+      });
+    }
+    console.error('Could not create local account:', error);
+    return res.status(500).send('Could not create your account.');
+  }
+});
+
+app.post('/auth/local/login', async (req, res) => {
+  const username = typeof req.body?.username === 'string' ? req.body.username.trim().toLowerCase() : '';
+  const password = typeof req.body?.password === 'string' ? req.body.password : '';
+
+  try {
+    if (!password || password.length > 128) {
+      return res.status(401).render('login', {
+        error: 'Invalid username or password.',
+        username
+      });
+    }
+
+    const user = await User.findOne({ localUsername: username }).select('+passwordHash +passwordSalt');
+    if (!user || !user.passwordHash || !user.passwordSalt) {
+      return res.status(401).render('login', {
+        error: 'Invalid username or password.',
+        username
+      });
+    }
+
+    const storedHash = Buffer.from(user.passwordHash, 'hex');
+    const submittedHash = crypto.scryptSync(password, user.passwordSalt, passwordKeyLength);
+    if (storedHash.length !== submittedHash.length || !crypto.timingSafeEqual(storedHash, submittedHash)) {
+      return res.status(401).render('login', {
+        error: 'Invalid username or password.',
+        username
+      });
+    }
+
+    req.login(user, (error) => {
+      if (error) {
+        console.error('Could not start local user session:', error);
+        return res.status(500).send('Could not start your session.');
+      }
+      return res.redirect('/');
+    });
+  } catch (error) {
+    console.error('Could not log in local user:', error);
+    return res.status(500).send('Could not log in.');
+  }
+});
 
 
 

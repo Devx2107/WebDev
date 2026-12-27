@@ -3,13 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Login</title>
     <link rel="stylesheet" href="/style_login.css">
 </head>
 <body>
-    <h1>Login here to get to spotify </h1>
-    <button>
-        <a href="/auth/google">Login with Google</a>
-    </button>
+    <h1>Login here to get to spotify</h1>
+    {{#if error}}<p role="alert">{{error}}</p>{{/if}}
+    <form action="/auth/local/login" method="POST">
+        <h2>Log in with a local account</h2>
+        <label>Username <input name="username" type="text" autocomplete="username" maxlength="30" value="{{username}}" required></label>
+        <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Log in</button>
+    </form>
+    <form action="/auth/local/register" method="POST">
+        <h2>Create a local account</h2>
+        <label>Username <input name="username" type="text" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]+" required></label>
+        <label>Password (8-128 characters) <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required></label>
+        <button type="submit">Sign up</button>
+    </form>
+    <p>or</p>
+    <a href="/auth/google">Login with Google</a>
 </body>
 </html>

@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "VowaSYrTnDHlf9BPgjhPM",
+      "type": "text",
+      "x": -994,
+      "y": -422,
+      "width": 1979.063222804214,
+      "height": 2385.151515151514,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 1475825804,
+      "version": 119,
+      "versionNonce": 571904308,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798380752055,
+      "link": null,
+      "locked": false,
+      "text": "I'll put together structured notes on monorepos for you.\n\n# Monorepo notes\n\n## What it is\nA monorepo is **one version-control repository holding many projects** (apps, services, libraries) with clear boundaries between them. It isn't\nthe same as a monolith: a monolith is one deployable unit, while a monorepo can contain many independently deployed ones.\n\n| Approach | Meaning |\n|---|---|\n| Monorepo | Many projects in one repo |\n| Polyrepo | One repo per project |\n| Monolith | One application, built and deployed together |\n\n## Typical structure\n```\nrepo/\n├── apps/\n│   ├── web/\n│   ├── mobile/\n│   └── api/\n├── packages/\n│   ├── ui/\n│   ├── utils/\n│   └── config/\n├── package.json\n└── pnpm-workspace.yaml\n```\n`apps` are things you deploy. `packages` are code they share. Apps depend on packages, never the other way round.\n\n## Advantages\n- Shared code is reused directly, without publishing a new version for every change.\n- One commit can change a library and everything that uses it.\n- Lint, test and build standards stay consistent.\n- Code is easier to find and refactor across projects.\n\n## Disadvantages\n- CI gets slow if every change rebuilds everything.\n- Git can become sluggish at very large scale.\n- Fine-grained access control is harder.\n- Without enforced boundaries, projects become tightly coupled.\n\n## Key concepts\n- **Workspaces:** the package manager links local packages together (npm, Yarn, pnpm).\n- **Dependency graph:** records which project depends on which.\n- **Affected builds:** only changed projects and their dependents are built and tested.\n- **Caching:** results for unchanged inputs are reused, locally or across the team.\n- **Code owners:** each folder has a responsible team.\n\n## Common tools\n| Tool | Best suited to |\n|---|---|\n| pnpm workspaces | Simple JavaScript/TypeScript setups |\n| Turborepo | Fast task running and caching for JS/TS |\n| Nx | Larger JS/TS repos needing generators and boundary rules |\n| Bazel | Very large, multi-language codebases |\n| Lerna | Versioning and publishing JS packages |\n\n## Best practices\n1. Start with workspaces, and add a build tool when builds get slow.\n2. Keep packages small and focused.\n3. Avoid circular dependencies.\n4. Run only affected tests in CI.\n5. Pick a versioning strategy early: one shared version or independent versions.\n\n## When to use it\nIt fits when projects **share a lot of code** or often change together. Separate repos fit better when teams and products are largely\nindependent or need strict access separation.",
+      "fontSize": 28.06060606060605,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "I'll put together structured notes on monorepos for you.\n\n# Monorepo notes\n\n## What it is\nA monorepo is **one version-control repository holding many projects** (apps, services, libraries) with clear boundaries between them. It isn't the same as a monolith: a monolith is one deployable unit, while a monorepo can contain many independently deployed ones.\n\n| Approach | Meaning |\n|---|---|\n| Monorepo | Many projects in one repo |\n| Polyrepo | One repo per project |\n| Monolith | One application, built and deployed together |\n\n## Typical structure\n```\nrepo/\n├── apps/\n│   ├── web/\n│   ├── mobile/\n│   └── api/\n├── packages/\n│   ├── ui/\n│   ├── utils/\n│   └── config/\n├── package.json\n└── pnpm-workspace.yaml\n```\n`apps` are things you deploy. `packages` are code they share. Apps depend on packages, never the other way round.\n\n## Advantages\n- Shared code is reused directly, without publishing a new version for every change.\n- One commit can change a library and everything that uses it.\n- Lint, test and build standards stay consistent.\n- Code is easier to find and refactor across projects.\n\n## Disadvantages\n- CI gets slow if every change rebuilds everything.\n- Git can become sluggish at very large scale.\n- Fine-grained access control is harder.\n- Without enforced boundaries, projects become tightly coupled.\n\n## Key concepts\n- **Workspaces:** the package manager links local packages together (npm, Yarn, pnpm).\n- **Dependency graph:** records which project depends on which.\n- **Affected builds:** only changed projects and their dependents are built and tested.\n- **Caching:** results for unchanged inputs are reused, locally or across the team.\n- **Code owners:** each folder has a responsible team.\n\n## Common tools\n| Tool | Best suited to |\n|---|---|\n| pnpm workspaces | Simple JavaScript/TypeScript setups |\n| Turborepo | Fast task running and caching for JS/TS |\n| Nx | Larger JS/TS repos needing generators and boundary rules |\n| Bazel | Very large, multi-language codebases |\n| Lerna | Versioning and publishing JS packages |\n\n## Best practices\n1. Start with workspaces, and add a build tool when builds get slow.\n2. Keep packages small and focused.\n3. Avoid circular dependencies.\n4. Run only affected tests in CI.\n5. Pick a versioning strategy early: one shared version or independent versions.\n\n## When to use it\nIt fits when projects **share a lot of code** or often change together. Separate repos fit better when teams and products are largely independent or need strict access separation.",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
