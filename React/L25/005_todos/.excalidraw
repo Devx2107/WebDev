@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "Vc-4rlwGOf4Qet4hHblT9",
+      "type": "text",
+      "x": 480.20001220703125,
+      "y": 191.8000030517578,
+      "width": 479.4397583007812,
+      "height": 100,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 420099776,
+      "version": 191,
+      "versionNonce": 1432767808,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798882429967,
+      "link": null,
+      "locked": false,
+      "text": "CORS is used to getdata from other origin\nYou cant fethc data from amazon being on\ngoogle like that you gotta \ninclude the CORS package ",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "CORS is used to getdata from other origin\nYou cant fethc data from amazon being on google like that you gotta \ninclude the CORS package ",
+      "autoResize": false,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}

@@ -1,0 +1,51 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
+  "elements": [
+    {
+      "id": "A9uhALjSjGxk7cYu1oDKf",
+      "type": "text",
+      "x": 455.20001220703125,
+      "y": 309.3999938964844,
+      "width": 1093.71923828125,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "index": "a0",
+      "roundness": null,
+      "seed": 416130530,
+      "version": 165,
+      "versionNonce": 1681373758,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1798877584723,
+      "link": null,
+      "locked": false,
+      "text": "in useref we cannot knwo what is n theinut hanlder at any pint vs in use state we can know this at each point ",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "originalText": "in useref we cannot knwo what is n theinut hanlder at any pint vs in use state we can know this at each point ",
+      "autoResize": true,
+      "lineHeight": 1.25
+    }
+  ],
+  "appState": {
+    "gridSize": 20,
+    "gridStep": 5,
+    "gridModeEnabled": false,
+    "viewBackgroundColor": "#ffffff"
+  },
+  "files": {}
+}
